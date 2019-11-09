@@ -31,6 +31,8 @@ button_key用于描述室内机的编号，主机=01，其他依次编号：02�
 消息发送给相同button_key的平板。
 在新版本中，button_key=01的设备有一些特殊的内部操作，比如限制组播和广播的使用，避免UDP数据包泄漏到社区网络中。所以，
 button_key不能搞错。
+***
+
 ```
 2.key=1pTsKZ5jrFXWlOwpnmOsVQ==
 ```
