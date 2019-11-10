@@ -19,9 +19,22 @@
 7.  "do_not_alert_mobile_if_pickup":true,
 如果家里有人摘机，则不必再通知移动端。当然，我们也可以配置成通知移动端，即使会话已经接听，其他端依然可以加入会话。但是看起来
 没有必要如此。
-8：  "video_qos_red_payload_type":116
+8. enable_multi_client=false
+是否允许多端接听，就是支持多个人接听，我们默认禁止
+9.force_delete_session_if_hangup=false
+一旦有人挂断，是否结束整个会话。这里需要注意的是，如果会话没有接听，直接被人挂断了，我们是否也直接结束会话呢？
+有不同的场景，如果此刻室内不方便接听，可以直接挂断，但是还想让别人接听，此刻我们要设置false。如果不想接听，也不想别人接听
+我们设置为=true
+默认为false,我们允许其他人接听
+10. disable_indoor_client_unlock=false
+禁止室内机开锁，比如说，家里只有小孩，可以禁止此项.移动端可以动态设置此状态
+11.disable_indoor_intercom
+禁止室内机对讲，那就只能转到手机端了。场景是：如果确定家里无人，可以禁止室内机对讲，如果楼下有人呼叫，直接转到手机端
+12.disable_mobile_client_unlock
+禁止移动端开锁。这个很好理解。
+13：  "video_qos_red_payload_type":116
 高级玩法，后面单独介绍
-9：  "video_qos_ulpfec_payload_type":117
+14：  "video_qos_ulpfec_payload_type":117
 高级玩法，后面单独介绍
 ```
 ### 高级玩法
