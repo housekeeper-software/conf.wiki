@@ -126,3 +126,13 @@
   PTZ_Action_Set_Home_Position,
   PTZ_ACTION_MAX
 };
+
+
+### 从服务器获取脚本  
+   为了方便后续扩展，代理本身允许从服务器下载新的lua脚本，以便支持更多的设备品牌。   
+   如果不支持外网的社区不要配置，免得请求不到耗费很多时间。
+   url配置在 conf/rtsp.ini
+  [conf]
+  url=http://transit.house-keeper.cn/xxxxxx
+  用get方式请求，类似这样： http://xxx/xxx?brand=DAHUA
+  返回一个json脚本内容，代理直接保存到文件中。
