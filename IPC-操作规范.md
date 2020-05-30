@@ -49,4 +49,11 @@
  2. 自定义呼叫  
     不要设置intercommessage.username,但需要提供更多的信息，这里暂时用不到。
 
-3。 
+ 3.ONVIF  
+   只有一体机支持，只需要设置username即可。目前还不支持回放，有待研究
+
+### 代理对IPC的处理逻辑  
+  代理本身无法处理现在和未来的IPC类型，而是通过lua脚本来解析IPC的品牌和IP参数，以及其他一些请求参数，来最终生成RTSP 的url和range参数。
+  代理在正式请求IPC之前，按如下逻辑操作：
+  （1）检查代理 conf/rtsp目录下有没有这个品牌的lua脚本，比如DAHUA,则请求conf/rtsp/DAHUA.lua，如果此文件存在，加载并得到最终的IPC地址和参数。
+  （2）如果本地没有，则通过conf/rtsp.ini中的url地址向服务器请求，并缓存到本地
