@@ -135,4 +135,4 @@
   [conf]
   url=http://transit.house-keeper.cn/xxxxxx
   用get方式请求，类似这样： http://xxx/xxx?brand=DAHUA
-  返回一个json脚本内容，代理直接保存到文件中。
+  返回一个lua脚本内容，代理直接保存到文件中。
