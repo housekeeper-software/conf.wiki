@@ -2,41 +2,38 @@
 1. type=0    
    表示是一个独立的IPC，配置的时候需要提供如下信息：  
    "type":0  
-   "did":"摄像头品牌:ip" ,类似: DAHUA:192.168.1.100  
+   "did":"IPC:摄像头品牌:ip" ,类似: IPC:DAHUA:192.168.1.100  
    "alias":"前院", 一般用来表示摄像头所在位置，可以给用户阅读  
-   "ipc_brand":"DAHUA"，IPC品牌。这个很关键，我们只能支持经过对接过的IPC  
-   "service_url":"192.168.1.100", 表示摄像头的地址  
-   "username": IPC账号  
+   "brand":"DAHUA"，IPC品牌。这个很关键，我们只能支持经过对接过的IPC    
+   "service_url":"192.168.1.100", 表示摄像头的IP地址  
+   "channel":"1",表示摄像头通道号，字符串请注意。    
+   "username": IPC账号   
    "password":IPC密码  
-   "audio":是否支持音频，true/false  
-   "video_format":"xxx", 摄像头视频格式规范，如果不提供，系统将用默认的，如果提供，请base64编码  
-   "audio_format":"xx"，IPC 音频格式规范，如果不提供，系统将用默认的。如果提供，请base64编码  
+   "audio":true/false ： 是否支持音频  
+   "ptz":true/false ：是否支持云台  
 2. type=2  
    表示是NVR上的连接IPC，配置的信息如下：  
    "type":2  
-   "did":"NVR品牌:摄像头品牌:通道号" ,类似: TDWY:DAHUA:01  
+   "did":"唯一标识" ,可以这么创建："NVR:DAHUA:192.168.1.100:1 表示:NVR:品牌:IP地址:通道号，这样可以唯一决定一个IPC
    "alias":"前院", 一般用来表示摄像头所在位置，可以给用户阅读  
-   "ipc_brand":"DAHUA"，IPC品牌。这个很关键，我们只能支持经过对接过的IPC  
-   "nvr_brand":"TDWY",nvr品牌  
-   "service_url":"192.168.1.100", 表示摄像头的地址  
-   "username": IPC账号  
+   "brand":"DAHUA"，IPC品牌。这个很关键，我们只能支持经过对接过的IPC    
+   "service_url":"192.168.1.100", 表示摄像头的IP地址  
+   "channel":"1",表示摄像头通道号，字符串请注意。    
+   "username": IPC账号   
    "password":IPC密码  
-   "audio":是否支持音频，true/false  
-   "video_format":"xxx", 摄像头视频格式规范，如果不提供，系统将用默认的，如果提供，请base64编码  
-   "audio_format":"xx"，IPC 音频格式规范，如果不提供，系统将用默认的。如果提供，请base64编码  
+   "audio":true/false ： 是否支持音频  
+   "ptz":true/false ：是否支持云台    
 3. type=1  
    表示一个ONVIF IPC摄像头  
-   "did":"uuid:xxxx",  
+   "did":"ONVIF:uuid:xxxx",  
    "username":"",  
    "password":"",  
    "alias":"",  
-   "ipc_brand":"DAHUA",  
+   "brand":"DAHUA",  
    "auth_type":"digest" 认证方式,可能还有其他方式  
    "service_url":"", onvif 的服务地址,类似：http://192.168.150.103/onvif/device_service  
-   "ptz":true/false; 是否支持云台  
-   "audio":true/false; 是否支持音频  
-      "video_format":"xxx", 摄像头视频格式规范，如果不提供，系统将用默认的，如果提供，请base64编码  
-   "audio_format":"xx"，IPC 音频格式规范，如果不提供，系统将用默认的。如果提供，请base64编码  
+   "ptz":true/false; 是否支持云台   
+   "audio":true/false ,是否支持声音  
 
 ### 呼叫IPC  
   1. 在intercommessage.username提供 ipc的 name。这个name在代理上线的时候会告诉终端。  
@@ -50,10 +47,82 @@
     不要设置intercommessage.username,但需要提供更多的信息，这里暂时用不到。
 
  3.ONVIF  
-   只有一体机支持，只需要设置username即可。目前还不支持回放，有待研究
+   只有一体机支持，只需要设置username即可。回放同上所述
 
 ### 代理对IPC的处理逻辑  
   代理本身无法处理现在和未来的IPC类型，而是通过lua脚本来解析IPC的品牌和IP参数，以及其他一些请求参数，来最终生成RTSP 的url和range参数。
   代理在正式请求IPC之前，按如下逻辑操作：
   （1）检查代理 conf/rtsp目录下有没有这个品牌的lua脚本，比如DAHUA,则请求conf/rtsp/DAHUA.lua，如果此文件存在，加载并得到最终的IPC地址和参数。
   （2）如果本地没有，则通过conf/rtsp.ini中的url地址向服务器请求，并缓存到本地
+
+### 云台控制
+  之前只有ONVIF支持云台控制，但是在NVR、或者RTSP模式下，某些品牌可以通过HTTP API实现云台控制，比如大华IPC。  
+  但控制的协议可能和ONVIF标准完全不同，但是，对于UI层只需要使用ONVIF的ptz command即可。  
+  我们在代理中通过lua脚本实现协议转换，并最终形成http API参数进行请求。
+
+### 解析
+  首先，我们要明确一点，我们能够添加到系统中的IPC一定是我们支持的，不支持的不能添加进来，因为不知道怎么操作。
+
+  type = 0(RTSP), 2(NVR)的区别和联系。  
+  type = 0;也就是我们在平板上添加了一个独立的IPC，并没有连接到NVR。这种场景是存在的。
+  首先，我们要给这个设备一个系统中唯一的名字，如前所述，可以用 IPC:品牌:IP组合成一个唯一的名字。这个名字对上层来说，比如手机端应该可以解读出特定的类型含义来。以便于我们更好的理解。但是显示给用户的名字是alias。
+  因为是我们所支持的IPC类型，所以上层需要提供的信息就比较少了。
+  service_url:只提供ip地址即可。
+  username和password必须要提供。channel默认为1即可。是否支持PTZ，这个应该从后台获取品牌列表的时候就决定了。
+  是否支持音频，这个由用户来决定。就看设备有没有连接音频设备。
+  
+
+   type = 2，表示IPC连接到NVR上。比如大华的，天地伟业的。
+   提供的参数如同type=0;  
+   唯一需要注意的是 did=NVR:品牌:NVRIP地址:通道号，这样可以唯一标识一个IPC。  
+    
+    type=1 标识支持ONVIF协议的独立IPC。did=ONVIF:uuid:XXXXX
+    
+
+### lua脚本  
+  我们在conf/rtsp目录下放置所有支持品牌的脚本。脚本的名字和brand的名字一致（严格匹配大小写）  
+  每个lua脚本实现两个函数：
+  play,ptz
+  均没有参数。C++层提供两个函数方法可以给LUA调用：
+  c_getdeviceparam：用来获取设备信息
+  ~~~
+  local ret = c_getparam();
+  var type = ret["type];
+  var router = ret["router"];
+  var did = ret["did"];
+  var service_url= ret["service_url"];
+  var channel = ret["channel"] --这里是字符串
+  var brand=ret["brand"];
+  ~~~
+  
+  c_setresult：用来设置执行结果。依次返回4个参数即可
+  ~~~
+  bool result, //表示成功失败
+  string request_url,  //rtsp请求地址
+  string stream_url, //rtsp流地址，大多数情况下和request_url一致
+  string range ： //回放的时候才需要提供，或者不提供
+  ~~~
+  
+  关于play的实现：   
+  lua call c_getplayparam，获得：
+  table["starttime"], table["endtime"],
+  如果参数中有 starttime,endtime就是回放，这时候需要注意回放的地址和range的设置  
+  如果没有上述参数，就是正常播放。 从lua中返回的地址就是真实的请求地址，C++只会在url后面增加tackid而已，其他的不做改动。  
+  
+  关于ptz：  
+  某些NVR可以提供HTTPAPI 实现ptz控制。比如大华的：
+  http://<ip>/cgi-bin/ptz.cgi?action=[action]&channel=[ch]&code=[code]&arg1=[argstr]& arg2=[argstr]&arg3=[argstr]
+  ptz参数最多有4个：
+  table["action"]:表示动作
+  table["pan"]: 问卞俊杰
+  table["tilt"]:问卞俊杰
+  table["zoom"]: 表示镜头伸缩  
+  action：  
+  enum PTZAction {
+  PTZ_Action_Continous_Move,
+  PTZ_Action_Absolute_Move,
+  PTZ_Action_Stop,
+  PTZ_Action_Goto_Home,
+  PTZ_Action_Set_Home_Position,
+  PTZ_ACTION_MAX
+};
