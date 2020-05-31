@@ -5,8 +5,8 @@
    "did":"IPC:摄像头品牌:ip" ,类似: IPC:DAHUA:192.168.1.100  
    "alias":"前院", 一般用来表示摄像头所在位置，可以给用户阅读  
    "brand":"DAHUA"，IPC品牌。这个很关键，我们只能支持经过对接过的IPC    
-   "service_url":"192.168.1.100", 表示摄像头的IP地址  
-   "channel":"1",表示摄像头通道号，字符串请注意。    
+   "service_url":"192.168.1.100[:port]", 表示摄像头的IP地址，此处可以设置端口，也可以不设置，就是说如果用户明确知道该品牌的默认端口被修改，这里就需要设置。  
+   "channel":"1",表示摄像头通道号，字符串请注意。默认从1开始      
    "username": IPC账号   
    "password":IPC密码  
    "audio":true/false ： 是否支持音频  
@@ -17,8 +17,8 @@
    "did":"唯一标识" ,可以这么创建："NVR:DAHUA:192.168.1.100:1 表示:NVR:品牌:IP地址:通道号，这样可以唯一决定一个IPC   
    "alias":"前院", 一般用来表示摄像头所在位置，可以给用户阅读，如果用户不提供，可以写“通道xx”或者 channel xx（英文版）     
    "brand":"DAHUA"，IPC品牌。这个很关键，我们只能支持经过对接过的IPC    
-   "service_url":"192.168.1.100", 表示摄像头的IP地址  
-   "channel":"1",表示摄像头通道号，字符串请注意。    
+   "service_url":"192.168.1.100[:port]", 表示摄像头的IP地址，端口可选     
+   "channel":"1",表示摄像头通道号，字符串请注意。UI表现上可以允许用户一次勾选所有使用的端口     
    "username": IPC账号   
    "password":IPC密码  
    "audio":true/false ： 是否支持音频  
@@ -30,8 +30,8 @@
    "password":"",  
    "alias":"",  
    "brand":"DAHUA",  
-   "auth_type":"digest" 认证方式,可能还有其他方式  
-   "service_url":"", onvif 的服务地址,类似：http://192.168.150.103/onvif/device_service  
+   "auth_type":"digest" 认证方式,有很多种方式，这个可以放在云端配置中，没有必要让用户选择。    
+   "service_url":"", onvif 的服务地址,类似：http://192.168.150.103/onvif/device_service,这个地方是使用onvif discovery找出来的地址    
    "ptz":true/false; 是否支持云台   
    "audio":true/false ,是否支持声音  
 
