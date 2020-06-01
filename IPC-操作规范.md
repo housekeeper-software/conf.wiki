@@ -11,6 +11,7 @@
    "password":IPC密码  
    "audio":true/false ： 是否支持音频  
    "ptz":true/false ：是否支持云台  
+   "profiles":2  :表示支持多少种码流。我们约定，如果是局域网连接代理，则选择主码流，通过互联网访问，选择副码流。UI上可以让用户勾选是否支持 副码流，如果支持，profiles=2,如果不支持 profiles =1  
 2. type=2  
    表示是NVR上的连接IPC，配置的信息如下：  
    "type":2  
@@ -22,7 +23,9 @@
    "username": IPC账号   
    "password":IPC密码  
    "audio":true/false ： 是否支持音频  
-   "ptz":true/false ：是否支持云台    
+   "ptz":true/false ：是否支持云台
+   "profiles":2  :表示支持多少种码流。我们约定，如果是局域网连接代理，则选择主码流，通过互联网访问，选择副码流。UI上可以让用户勾选是否支持 副码流，如果支持，profiles=2,如果不支持 profiles =1  
+    
 3. type=1  
    表示一个ONVIF IPC摄像头  
    "did":"ONVIF:uuid:xxxx",  
@@ -78,6 +81,14 @@
     
     type=1 标识支持ONVIF协议的独立IPC。did=ONVIF:uuid:XXXXX
     
+
+### 快进和后退  
+   此功能仅限于回放的时候才可能有效。  具体做法：
+   sendconfigure(intercommessage)  
+   content中打包json  
+   "cmd":"seek"
+    "ntp":"ntp=0000-"  
+
 
 ### lua脚本  
   我们在conf/rtsp目录下放置所有支持品牌的脚本。脚本的名字和brand的名字一致（严格匹配大小写）  
