@@ -11,7 +11,6 @@
    "password":IPC密码  
    "audio":true/false ： 是否支持音频  
    "ptz":true/false ：是否支持云台  
-   "profiles":2  :表示支持多少种码流。我们约定，如果是局域网连接代理，则选择主码流，通过互联网访问，选择副码流。UI上可以让用户勾选是否支持 副码流，如果支持，profiles=2,如果不支持 profiles =1  
 2. type=2  
    表示是NVR上的连接IPC，配置的信息如下：  
    "type":2  
@@ -23,9 +22,7 @@
    "username": IPC账号   
    "password":IPC密码  
    "audio":true/false ： 是否支持音频  
-   "ptz":true/false ：是否支持云台
-   "profiles":2  :表示支持多少种码流。我们约定，如果是局域网连接代理，则选择主码流，通过互联网访问，选择副码流。UI上可以让用户勾选是否支持 副码流，如果支持，profiles=2,如果不支持 profiles =1  
-    
+   "ptz":true/false ：是否支持云台    
 3. type=1  
    表示一个ONVIF IPC摄像头  
    "did":"ONVIF:uuid:xxxx",  
@@ -44,6 +41,11 @@
      如果是查看回放，在intercommessage.content里提供时间的参数:(json)   
       "starttime":"20190703T105010Z"  
       "endtime:":"20190703T115010Z"  
+      "stream_type":0/1/2  
+      在play的时候要指定视频的品质。0：代表超清，1：高清，2：普清  
+      规则是：如果是Internet路由，则默认选择1， 如果是本地路由，选择0；如果用户感觉到视频很卡，可以重新用2进行play。  
+      当然，普通不一定存在，可能会返回失败。
+
       时间格式符合ISO 8601 定义的规范。具体格式是YYYYMMDD”T”HHmmSS”Z”，可以减少用户输入的麻烦，只要用户提供初始时间，以及时长即可  
       由UI层自己计算截至时间。本可以用当前时间作为截至时间，担心IPC会拒绝。可以测试下。如果可以的话，直接用当前时间作为终止时间。  
  2. 自定义呼叫  
