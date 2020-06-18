@@ -1,0 +1,87 @@
+### SIP账号注册接口的变更  
+标准版地址为： http://sip.house-keeper.cn/opensip/v2/register  
+此接口为设备提供SIP 配置和 ICE协议配置参数，返回的是一个JSON格式， 如下所示：  
+~~~
+{
+   "sip":{
+      "session_expires":300,
+      "use_rport":true,
+      "reuse_authorization":true,
+      "expire_old_registration_contacts":true,
+      "transport":"tcp",
+      "add_dates":true,
+      "user_agent":"jxhousekeeper/1.0",
+      "max_calls":20,
+      "auth":[
+         {
+            "username":"0e255d0e40788d05aedfcfef7d2e6a49",
+            "userid":"0e255d0e40788d05aedfcfef7d2e6a49",
+            "passwd":"3rojlbve"
+         }
+      ],
+      "proxy":[
+         {
+            "proxy":"<sip:47.100.203.26:18888>",
+            "identity":"<sip:0e255d0e40788d05aedfcfef7d2e6a49@47.100.203.26:18888>",
+            "expires":3600
+         }
+      ]
+   },
+   "ice":{
+      "tuner_server":"",
+      "turn_username":"",
+      "turn_pwd":"",
+      "turn_auth_type":"static",
+      "turn_pwd_type":"plain",
+      "turn_conn_type":"udp",
+      "turn_auth_realm":"",
+      "stun_server":"47.100.203.26:18888",
+      "enable_loopaddr":true
+   }
+}
+~~~  
+如果服务器配置了TLS证书，需要增加字段，如下所示：  
+~~~
+{
+   "sip":{
+      "session_expires":300,
+      "use_rport":true,
+      "reuse_authorization":true,
+      "expire_old_registration_contacts":true,
+      "transport":"tcp",
+      "add_dates":true,
+      "user_agent":"jxhousekeeper/1.0",
+      "max_calls":20,
+      "auth":[
+         {
+            "username":"0e255d0e40788d05aedfcfef7d2e6a49",
+            "userid":"0e255d0e40788d05aedfcfef7d2e6a49",
+            "passwd":"3rojlbve"
+         }
+      ],
+      "proxy":[
+         {
+            "proxy":"<sip:47.100.203.26:18888>",
+            "identity":"<sip:0e255d0e40788d05aedfcfef7d2e6a49@47.100.203.26:18888>",
+            "expires":3600
+         }
+      ]
+   },
+   "ice":{
+      "tuner_server":"",
+      "turn_username":"",
+      "turn_pwd":"",
+      "turn_auth_type":"static",
+      "turn_pwd_type":"plain",
+      "turn_conn_type":"udp",
+      "turn_auth_realm":"",
+      "stun_server":"47.100.203.26:18888",
+      "enable_loopaddr":true
+   },
+   "cert":{
+      "hash":"xxxx",
+      "pwd":"1212121212",
+      "url":"http://sip.house-keeper.cn/opensip/v2/getcert"
+   }
+}
+~~~
