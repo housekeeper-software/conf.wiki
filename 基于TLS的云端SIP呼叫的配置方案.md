@@ -14,15 +14,15 @@
       "max_calls":20,
       "auth":[
          {
-            "username":"0e255d0e40788d05aedfcfef7d2e6a49",
-            "userid":"0e255d0e40788d05aedfcfef7d2e6a49",
+            "username":"xxx",
+            "userid":"yyy",
             "passwd":"3rojlbve"
          }
       ],
       "proxy":[
          {
             "proxy":"<sip:47.100.203.26:18888>",
-            "identity":"<sip:0e255d0e40788d05aedfcfef7d2e6a49@47.100.203.26:18888>",
+            "identity":"<sip:xxx@47.100.203.26:18888>",
             "expires":3600
          }
       ]
@@ -54,15 +54,15 @@
       "max_calls":20,
       "auth":[
          {
-            "username":"0e255d0e40788d05aedfcfef7d2e6a49",
-            "userid":"0e255d0e40788d05aedfcfef7d2e6a49",
+            "username":"xxx",
+            "userid":"yyy",
             "passwd":"3rojlbve"
          }
       ],
       "proxy":[
          {
             "proxy":"<sip:47.100.203.26:18888>",
-            "identity":"<sip:0e255d0e40788d05aedfcfef7d2e6a49@47.100.203.26:18888>",
+            "identity":"<sip:xxx@47.100.203.26:18888>",
             "expires":3600
          }
       ]
