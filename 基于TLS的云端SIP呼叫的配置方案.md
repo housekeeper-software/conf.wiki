@@ -1,5 +1,5 @@
 ### SIP账号注册接口的变更  
-标准版地址为： http://sip.house-keeper.cn/opensip/v2/register  
+标准版地址为： http://sip.xxx.cn/opensip/v2/register  
 此接口为设备提供SIP 配置和 ICE协议配置参数，返回的是一个JSON格式， 如下所示：  
 ~~~
 {
@@ -81,7 +81,7 @@
    "cert":{
       "hash":"xxxx",
       "pwd":"1212121212",
-      "url":"http://sip.house-keeper.cn/opensip/v2/getcert"
+      "url":"http://sip.xxx/opensip/v2/getcert"
    }
 }
 ~~~  
@@ -91,7 +91,9 @@ url指向的是下载证书的地址
 旧版本将直接无视新增字段，也不会从服务器更新证书。如果约定是通过TLS连接SIP服务器，则 "transport":"tcp",需要改成 "transport":"tls";   
 
 ###  从服务器下载证书  
-http://sip.house-keeper.cn/opensip/v2/getcert,请求的方式和参数如同 http://sip.house-keeper.cn/opensip/v2/register  这里可以忽略提交的参数，对于同一台服务器，证书只有一个。  返回的是JSON格式，如下所示：  
+http://sip.xxx/opensip/v2/getcert,  
+请求的方式和参数如同 http://sip.xxx/opensip/v2/register     
+这里可以忽略提交的参数，对于同一台服务器，证书只有一个。  返回的是JSON格式，如下所示：  
 ~~~
 {
    "ca":"xxxxxxxxx",
@@ -110,5 +112,4 @@ http://sip.house-keeper.cn/opensip/v2/getcert,请求的方式和参数如同 htt
 如果证书加载失败，则默认使用TCP连接SIP服务器，尽力保证能正常使用。  
 
 ### 移动端的SDK接口的更改  
-IntercomConfigure.SipConfig 增加一个证书口令的配置项，但是只在测试环境才会通过用户层设置SIP配置，所以目前  
-没有遇到使用的场景。  
+IntercomConfigure.SipConfig 增加一个证书口令的配置项，但是只在测试环境才会通过用户层设置SIP配置，所以目前没有遇到使用的场景。  
