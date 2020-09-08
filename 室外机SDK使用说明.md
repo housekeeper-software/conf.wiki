@@ -16,29 +16,43 @@
 ~~~
 其中比较重要的是：  
 dir:表示媒体方向： 
+TransportMediaDirUnset: 表示不设置，保持当前的媒体方向
 TransportMediaDirNone：表示禁止此项媒体类型，在音频中就是禁止音频，否则就是禁止视频
 TransportMediaDirEncoding：表示本机只发送不接收，一般发送的数据都是编码的，故而这么表示
 TransportMediaDirDecoding：表示本机只接收不发送  
 TransportMediaDirEncodingDecoding：表示本机既收又发  
-对于室外机，一般不接收远端视频，故而，SDPVideoFormat.dir=TransportMediaDirEncoding  
-音频是双向的，所以，SDPAudioFormat.dir = TransportMediaDirEncodingDecoding
+
+几个参数说明：
+  private int max_connect_time： 表示通话的最长时间，超时系统自动挂断
+  private int max_ringing_time： 表示通话之前的振铃最长时间，超时未接听系统自动挂断
+  private int audio_dir ：表示音频方向
+  private int video_dir ： 表示视频方向
+  private boolean early_media：表示是否支持早期媒体
+  private boolean enable_g722 ：表示要使能G722编码器
+  private int audio_ts ： 可以给20即可，表示每次发送20ms的音频数据
 
 另外一个比较重要的是音频采样频率设置： 
 一般，我们的室内机目前已经支持16000的采样频率，故而： IntercomConfig.audio_samplerate=16000. 
 如果是对接非自由品牌室内机，可以设置为8000即可。但是设置为16000也是可用的，只是多了一些转换消耗。  
 如果是自由品牌室内机和其他设备，因为支持16000采样率，故而，音频编码方式改成了G722，否则就是G711。 
 G722只能对16K的采样频率进行编解码，编码之后的长度等同于8K的G711.所以，在比特率不变的情况下，G722带来的音频品质要好于G711  
-这个可以在配置中解决。但是，音频通道必须为1，表示单声道。一般就一个麦克风，没有必要立体声。 
-
-当我们外呼室内机或者中心管理机的时候，需要在SDPAudioFormat中添加除了标准编码器之外的编码器，如G722，或者将来新增如OPUS等。  
-否则底层将以标准的G711编码与对方协商。  
-当我们外呼手机或固话的时候，不能添加G722 额外编码。 最终的音频不一定是按照指定的格式编码，在信令交互的过程会和对方设备进行协商。
+这个可以在配置中解决。但是，音频通道必须为1，表示单声道。一般就一个麦克风，没有必要立体声。  
+~~~
+~~~
+外呼的流程：  
+1.室外机产生媒体参数，可以按照说明设置  
+2.给目标设备，比如室内机，中心管理机等发送Invite消息，附带SDP（由系统默认生成，再结合IntercomMessage给定的参数)  
+3.目标设备回复180/183，表示接受了会话，如果IntercomMessage.early_media=true，此刻室外机就开始向对方传输视频，否则此刻不传输。其现象就是，对方还没接听就可以看到室外机的视频。 
+4.目标设备接听，回复200给室外机，室外机开始传输音频（如果上一步没有传输视频，此刻也开始传输） 
+5.等待其中一方挂断，或者通话超时  
+~~~
 
 2.接听其他端的呼叫（查看监控）  
-上层可以通过IntercomMessage.audio_format了解到对方的音频编码格式，以及支持哪些编码。当然，上层可以不用太关心，只是在回复底层的时候  
-指定SDPAudioFormat和SDPVideoFormat dir参数，当然可以将底层的原样返回即可。  
-比如，对方的SDPVideoFormat.dir= TransportMediaDirEncodingDecoding，此刻上层必须将之改成TransportMediaDirEncoding,告诉对方本机不接收视频。  
-否则会造成无谓的网络传输。SDK底层严格按照上层的指令操作，不区分设备个性化的需求。  
+1.室外机收到对方的呼叫(Invite)，解析其中的SDP，然后通知上层是否接收，上层可以选择接受或者拒绝。
+2.如果接受会话，则可以通过IntercomMessage设置一些必要的参数，如早期媒体，音视频方向等  
+3.底层自动完成 ringing,pickup过程，并通知上层。 
+4.等待某一方挂断或者超时结束  
+  
 ~~~
 
 # ICE协议支持  
