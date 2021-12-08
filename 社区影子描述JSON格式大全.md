@@ -174,8 +174,9 @@
    "maxCallPhone":2,
    "maxMonitorSession":6,
    "intercom":{
-      "workMode":0,
+      "workMode":1,
       "proxy":"127.0.0.1:5060",
+      "stunServer":"",
       "port":5060,
       "prefix":""
    },
