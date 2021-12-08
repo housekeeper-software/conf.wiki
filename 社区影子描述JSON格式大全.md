@@ -154,11 +154,9 @@
 }
 ~~~
 
-#设备配置  
+# 设备配置  
 ~~~
 {
-   "deviceNumber":"00103",
-   "managerServer":"192.168.12.1:8080",
    "destroyAlarm":true,
    "illegalOpenAlarm":true,
    "doorOpenAlarmDelay":30,
