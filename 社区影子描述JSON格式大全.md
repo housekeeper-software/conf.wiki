@@ -112,7 +112,7 @@
 # GetUser返回  
 ~~~
 {
-  "code": 200,
+  "code": "200",
   "content": [
     {
       "deviceNumber": "xx",
