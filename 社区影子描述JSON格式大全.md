@@ -153,3 +153,37 @@
   ]
 }
 ~~~
+
+#设备配置  
+~~~
+{
+   "deviceNumber":"00103",
+   "managerServer":"192.168.12.1:8080",
+   "destroyAlarm":true,
+   "illegalOpenAlarm":true,
+   "doorOpenAlarmDelay":30,
+   "doorOpenAlarmDuration":60,
+   "bodyTemperatureThreshold":37.5,
+   "screenOffDelay":120,
+   "videoRecordDuration":10,
+   "videoRecordWithAudio":false,
+   "maxRingTime":60,
+   "maxConnectTime":120,
+   "openDoorCharacter":"*#",
+   "sharedPassword":"",
+   "inputMask":"0,0,0,2,2",
+   "centerUseSip":false,
+   "maxCallPhone":2,
+   "maxMonitorSession":6,
+   "intercom":{
+      "workMode":0,
+      "proxy":"127.0.0.1:5060",
+      "port":5060,
+      "prefix":""
+   },
+   "voip":{
+      "proxy":"47.102.133.67:5060",
+      "prefix":"1112"
+   }
+}
+~~~
