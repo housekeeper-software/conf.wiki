@@ -112,26 +112,44 @@
 # GetUser返回  
 ~~~
 {
-"code":200,
-"content":[
-{
-"deviceNumber":"xx",
-"parentCode":"xx",
-"userId":"xx",
-"hash":"xxx",
-"userName":"xxx",
-"faceFeature":"base64",
-"personType":"residents",
-"imageUrl":"xxx",
-"imageHash":"",
-"cardNumber":"",
-"idNumber":"",
-"fingerFeature":"base64",
-"familyPassword":"md5",
-"coercePassword":"md5",
-"startTime":0,
-"endTime":0
-}
-]
+  "code": 200,
+  "content": [
+    {
+      "deviceNumber": "xx",
+      "parentCode": "xx",
+      "userId": "xx",
+      "hash": "xxx",
+      "userName": "xxx",
+      "faceFeature": "base64",
+      "personType": "residents",
+      "imageUrl": "xxx",
+      "imageHash": "",
+      "cardNumber": "",
+      "idNumber": "",
+      "fingerFeature": "base64",
+      "familyPassword": "md5",
+      "coercePassword": "md5",
+      "startTime": 0,
+      "endTime": 0
+    },
+    {
+      "deviceNumber": "xx",
+      "parentCode": "xx",
+      "userId": "xx",
+      "hash": "xxx",
+      "userName": "xxx",
+      "faceFeature": "base64",
+      "personType": "residents",
+      "imageUrl": "xxx",
+      "imageHash": "",
+      "cardNumber": "",
+      "idNumber": "",
+      "fingerFeature": "base64",
+      "familyPassword": "md5",
+      "coercePassword": "md5",
+      "startTime": 0,
+      "endTime": 0
+    }
+  ]
 }
 ~~~
