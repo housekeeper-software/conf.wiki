@@ -204,3 +204,150 @@
    }
 }
 ~~~
+# 协议中的数据结构
+~~~
+下述结构是Go语言的结构，json字段名看 ``中的定义
+
+type Login struct {
+	Cmd             string `json:"cmd"`
+	Ack             bool   `json:"ack"`
+	DeviceId        string `json:"deviceId"`
+	Model           string `json:"model"`
+	Platform        string `json:"platform"`
+	Vendor          string `json:"vendor"`
+	FaceEngine      string `json:"faceEngine"`
+	ShadowTimestamp string `json:"shadowTimestamp"`
+}
+type LoginAck struct {
+	Cmd            string `json:"cmd"`
+	Ack            bool   `json:"ack"`
+	Code           string `json:"code"`
+	Token          string `json:"token"`
+	DeviceNumber   string `json:"deviceNumber"`
+	CommunityId    string `json:"communityId"`
+	WebServiceUrl  string `json:"webServiceUrl"`
+	VoipUserId     string `json:"voipUserId"`
+	VoipPassword   string `json:"voipPassword"`
+	ServerTime     int64  `json:"serverTime"`
+	KaInterval     int    `json:"kaInterval"`
+	ShadowInterval int    `json:"shadowInterval"`
+}
+
+type KeepAlive struct {
+	Cmd        string `json:"cmd"`
+	Ack        bool   `json:"ack"`
+	DeviceId   string `json:"deviceId"`
+	DeviceTime string `json:"deviceTime"`
+	Index      int    `json:"index"`
+	Param      struct {
+		DeviceTemperature int    `json:"deviceTemperature"`
+		MemoryUsage       string `json:"memoryUsage"`
+		DiskUsage         string `json:"diskUsage"`
+	}
+}
+
+type KeepAliveAck struct {
+	Cmd string `json:"cmd"`
+	Ack bool   `json:"ack"`
+}
+
+type ShadowSync struct {
+	Cmd string `json:"cmd"`
+	Ack bool   `json:"ack"`
+}
+
+type ShadowSyncAck struct {
+	Cmd             string `json:"cmd"`
+	Ack             bool   `json:"ack"`
+	DeviceId        string `json:"deviceId"`
+	ShadowTimestamp string `json:"shadowTimestamp"`
+}
+
+type DeviceAlert struct {
+	Cmd      string `json:"cmd"`
+	Ack      bool   `json:"ack"`
+	DeviceId string `json:"deviceId"`
+	UserId   string `json:"userId"`
+	Type     int    `json:"type"`
+	Content  string `json:"content"`
+	Time     int64  `json:"time"`
+	Photo    string `json:"photo"`
+}
+
+type CancelWarning struct {
+	Cmd  string `json:"cmd"`
+	Ack  bool   `json:"ack"`
+	Type int    `json:"type"`
+}
+
+type Control struct {
+	Cmd  string `json:"cmd"`
+	Ack  bool   `json:"ack"`
+	Type string `json:"type"`
+}
+
+type ControlAck struct {
+	Cmd      string `json:"cmd"`
+	Ack      bool   `json:"ack"`
+	DeviceId string `json:"deviceId"`
+	Type     string `json:"type"`
+}
+
+type OpenDoor struct {
+	Cmd        string `json:"cmd"`
+	Ack        bool   `json:"ack"`
+	Type       string `json:"type"`
+	UserId     string `json:"userId"`
+	UserName   string `json:"userName"`
+	DeviceName string `json:"deviceName"`
+}
+
+type OpenDoorAlert struct {
+	Cmd          string `json:"cmd"`
+	Ack          bool   `json:"ack"`
+	DeviceId     string `json:"deviceId"`
+	UserId       string `json:"userId"`
+	DeviceNumber string `json:"deviceNumber"`
+	CallId       string `json:"callId"`
+	AccessTime   int64  `json:"accessTime"`
+	AccessWay    int    `json:"accessWay"`
+	Direction    int    `json:"direction"`
+	AccessResult bool   `json:"accessResult"`
+	Photo        string `json:"photo"`
+	Video        string `json:"video"`
+}
+
+type CallbackPush struct {
+	Cmd          string `json:"cmd"`
+	Ack          bool   `json:"ack"`
+	State        int    `json:"state"`
+	DeviceId     string `json:"deviceId"`
+	DeviceNumber string `json:"deviceNumber"`
+	CalleeNumber string `json:"calleeNumber"`
+	CallId       string `json:"callId"`
+	CallTime     int64  `json:"callTime"`
+	Photo        string `json:"photo"`
+}
+
+type CallStatePush struct {
+	Cmd             string `json:"cmd"`
+	Ack             bool   `json:"ack"`
+	DeviceId        string `json:"deviceId"`
+	DeviceNumber    string `json:"deviceNumber"`
+	SubDeviceNumber string `json:"subDeviceNumber"`
+	CallId          string `json:"callId"`
+	CallTime        int64  `json:"callTime"`
+	CallPhoneNumber string `json:"callPhoneNumber"`
+	CallState       int    `json:"callState"`
+	CallResult      int    `json:"callResult"`
+	Photo           string `json:"photo"`
+}
+
+type RequestShadow struct {
+	DeviceNumber string `json:"deviceNumber"`
+	Platform     string `json:"platform"`
+	Model        string `json:"model"`
+	Vendor       string `json:"vendor"`
+	Token        string `json:"token"`
+}
+~~~
