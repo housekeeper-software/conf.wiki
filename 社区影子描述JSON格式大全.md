@@ -170,17 +170,18 @@
    "openDoorCharacter":"*#",
    "sharedPassword":"",
    "inputMask":"0,0,0,2,2",
-   "centerUseSip":false,
+   "callCenterMode":1,
+   "callDeviceMode":1,
    "maxCallPhone":2,
    "maxMonitorSession":6,
    "intercom":{
-      "workMode":1,
+      "enable":true,
       "proxy":"127.0.0.1:5060",
-      "stunServer":"",
       "port":5060,
       "prefix":""
    },
    "voip":{
+      "enable":true,
       "proxy":"47.102.133.67:5060",
       "prefix":"1112"
    }
