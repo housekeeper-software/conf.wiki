@@ -1,5 +1,12 @@
 # 影子描述文件格式  
 ~~~
+格式说明:  
+ "name":"conf", //该配置的名称
+ "version":"", //该项配置的版本，一般只对app中的某些项有效，比如app的版本
+ "hash":"xx", //该项文件的md5
+ "filename":"server.json", //该项配置的文件名
+ "url":"" //该项文件的下载地址，全路径
+
 {
    "timestamp":"xxxxx",
    "conf":[
@@ -76,10 +83,10 @@
 # 用户影子描述文件
 ~~~
 {
-  "0010011212": [
+  "0010011212": [  //单元 parentcode
     {
-      "userd": "12001212",
-      "hash": "579f848e4e3087afdaf82dcdaf0b2f6c"
+      "userd": "12001212",  //用户id
+      "hash": "579f848e4e3087afdaf82dcdaf0b2f6c" //用户摘要(可以用时间戳，或者除了自增主键之外的其他项连接起来hash，在对用户操作的时候产生，可以直接保存到用户表中)
     },
     {
       "userd": "12001213",
@@ -115,22 +122,22 @@
   "code": "200",
   "content": [
     {
-      "deviceNumber": "xx",
-      "parentCode": "xx",
-      "userId": "xx",
-      "hash": "xxx",
-      "userName": "xxx",
-      "faceFeature": "base64",
-      "personType": "residents",
-      "imageUrl": "xxx",
-      "imageHash": "",
-      "cardNumber": "",
-      "idNumber": "",
-      "fingerFeature": "base64",
-      "familyPassword": "md5",
-      "coercePassword": "md5",
-      "startTime": 0,
-      "endTime": 0
+      "deviceNumber": "xx", //该用户关联的室内机编号
+      "parentCode": "xx", //改用关联的单元号
+      "userId": "xx", //用户id，社区唯一
+      "hash": "xxx", //用户摘要，设备端用来比对用户信息是否发生改变的依据
+      "userName": "xxx", //用户名
+      "faceFeature": "base64", //人脸特征，md5
+      "personType": "residents", //用户类型
+      "imageUrl": "xxx", //用户照片下载地址，全路径
+      "imageHash": "", //用户照片文件的md5
+      "cardNumber": "", //用户卡的号码（可选)
+      "idNumber": "", //用户身份证（可选）
+      "fingerFeature": "base64", //用户指纹（可选）
+      "familyPassword": "md5", //用户进入密码（整个家庭只有一个）
+      "coercePassword": "md5", //挟持密码（每个家庭可允许一个），记住，密码传输的都是md5，也就密码只能重置
+      "startTime": 0, //该用户生效时间
+      "endTime": 0 //该用户截至时间，=0，表示永不过期
     },
     {
       "deviceNumber": "xx",
@@ -157,7 +164,7 @@
 # 设备配置  
 ~~~
 {
-   "destroyAlarm":true,
+   "destroyAlarm":true, 
    "illegalOpenAlarm":true,
    "doorOpenAlarmDelay":30,
    "doorOpenAlarmDuration":60,
@@ -175,30 +182,30 @@
    "maxMonitorSession":6,
    "inputMask":[
       {
-         "type":10,
+         "type":10,  //梯口机
          "mask":"0,0,0,2,2"
       },
       {
-         "type":11,
+         "type":11, //围墙机
          "mask":"2,3,2,2,2"
       },
       {
-         "type":12,
+         "type":12, //别墅门口机
          "mask":"0,0,0,0,2"
       },
       {
-         "type":13,
+         "type":13, //中心管理机
          "mask":"2,3,2,2,2"
       }
    ],
    "intercom":{
-      "enable":true,
+      "enable":true, //是否使能对讲功能
       "proxy":"127.0.0.1:5060",
       "port":5060,
       "prefix":""
    },
    "voip":{
-      "enable":true,
+      "enable":true, //是否使能电话呼叫功能
       "proxy":"47.102.133.67:5060",
       "prefix":"1112"
    }
