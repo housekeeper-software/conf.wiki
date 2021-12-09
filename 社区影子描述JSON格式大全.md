@@ -5,7 +5,7 @@
  "version":"", //该项配置的版本，一般只对app中的某些项有效，比如app的版本
  "hash":"xx", //该项文件的md5
  "filename":"server.json", //该项配置的文件名
- "url":"" //该项文件的下载地址，全路径
+ "url":"" //该项文件的下载地址，可以全路径/或者相对路径
 
 {
    "timestamp":"xxxxx",
