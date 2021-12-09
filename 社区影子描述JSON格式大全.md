@@ -173,12 +173,24 @@
    "callDeviceMode":1,
    "maxCallPhone":2,
    "maxMonitorSession":6,
-   "inputMask":{
-      "gateway":"0,0,0,2,2",
-      "bundingwall":"2,3,2,2,2",
-      "center":"2,3,2,2,2",
-      "villa":"0,0,0,0,2"
-   },
+   "inputMask":[
+      {
+         "type":10,
+         "mask":"0,0,0,2,2"
+      },
+      {
+         "type":11,
+         "mask":"2,3,2,2,2"
+      },
+      {
+         "type":12,
+         "mask":"0,0,0,0,2"
+      },
+      {
+         "type":13,
+         "mask":"2,3,2,2,2"
+      }
+   ],
    "intercom":{
       "enable":true,
       "proxy":"127.0.0.1:5060",
