@@ -169,11 +169,16 @@
    "maxConnectTime":120,
    "openDoorCharacter":"*#",
    "sharedPassword":"",
-   "inputMask":"0,0,0,2,2",
    "callCenterMode":1,
    "callDeviceMode":1,
    "maxCallPhone":2,
    "maxMonitorSession":6,
+   "inputMask":{
+      "gateway":"0,0,0,2,2",
+      "bundingwall":"2,3,2,2,2",
+      "center":"2,3,2,2,2",
+      "villa":"0,0,0,0,2"
+   },
    "intercom":{
       "enable":true,
       "proxy":"127.0.0.1:5060",
