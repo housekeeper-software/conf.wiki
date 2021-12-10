@@ -226,18 +226,17 @@ type Login struct {
 	ShadowTimestamp string `json:"shadowTimestamp"`
 }
 type LoginAck struct {
-	Cmd            string `json:"cmd"`
-	Ack            bool   `json:"ack"`
-	Code           string `json:"code"`
-	Token          string `json:"token"`
-	DeviceNumber   string `json:"deviceNumber"`
-	CommunityId    string `json:"communityId"`
-	WebServiceUrl  string `json:"webServiceUrl"`
-	VoipUserId     string `json:"voipUserId"`
-	VoipPassword   string `json:"voipPassword"`
-	ServerTime     int64  `json:"serverTime"`
-	KaInterval     int    `json:"kaInterval"`
-	ShadowInterval int    `json:"shadowInterval"`
+	Cmd           string `json:"cmd"`
+	Ack           bool   `json:"ack"`
+	Code          string `json:"code"`
+	Token         string `json:"token"`
+	DeviceNumber  string `json:"deviceNumber"`
+	CommunityId   string `json:"communityId"`
+	WebServiceUrl string `json:"webServiceUrl"`
+	VoipUserId    string `json:"voipUserId"`
+	VoipPassword  string `json:"voipPassword"`
+	ServerTime    int64  `json:"serverTime"`
+	KaInterval    int    `json:"kaInterval"`
 }
 
 type KeepAlive struct {
