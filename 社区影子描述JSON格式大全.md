@@ -256,6 +256,7 @@ type KeepAlive struct {
 type KeepAliveAck struct {
 	Cmd string `json:"cmd"`
 	Ack bool   `json:"ack"`
+	ShadowTimestamp string `json:"shadowTimestamp"`
 }
 
 type ShadowSync struct {
