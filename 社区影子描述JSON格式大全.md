@@ -244,7 +244,7 @@ type KeepAlive struct {
 	Cmd        string `json:"cmd"`
 	Ack        bool   `json:"ack"`
 	DeviceId   string `json:"deviceId"`
-	DeviceTime string `json:"deviceTime"`
+	DeviceTime int64  `json:"deviceTime"`
 	Index      int    `json:"index"`
 	Param      struct {
 		DeviceTemperature int    `json:"deviceTemperature"`
