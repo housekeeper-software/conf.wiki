@@ -239,6 +239,7 @@ type LoginAck struct {
 	KaInterval    int    `json:"kaInterval"`
 }
 
+
 type KeepAlive struct {
 	Cmd        string `json:"cmd"`
 	Ack        bool   `json:"ack"`
@@ -249,8 +250,9 @@ type KeepAlive struct {
 		DeviceTemperature int    `json:"deviceTemperature"`
 		MemoryUsage       string `json:"memoryUsage"`
 		DiskUsage         string `json:"diskUsage"`
-	}
+	} `json:"param"`
 }
+
 
 type KeepAliveAck struct {
 	Cmd string `json:"cmd"`
