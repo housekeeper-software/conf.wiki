@@ -122,8 +122,7 @@
   "code": "200",
   "content": [
     {
-      "deviceNumber": "xx", //该用户关联的室内机编号
-      "parentCode": "xx", //改用关联的单元号
+      "parentCode": "xx", //所述房号
       "userId": "xx", //用户id，社区唯一
       "hash": "xxx", //用户摘要，设备端用来比对用户信息是否发生改变的依据
       "userName": "xxx", //用户名
@@ -140,7 +139,6 @@
       "endTime": 0 //该用户截至时间，=0，表示永不过期
     },
     {
-      "deviceNumber": "xx",
       "parentCode": "xx",
       "userId": "xx",
       "hash": "xxx",
@@ -174,30 +172,13 @@
    "videoRecordWithAudio":false,
    "maxRingTime":60,
    "maxConnectTime":120,
-   "openDoorCharacter":"*#",
+   "openDoorDTMF":"*#",
+   "openDoorCmd":"open door",
    "sharedPassword":"",
    "callCenterMode":1,
    "callDeviceMode":1,
    "maxCallPhone":2,
    "maxMonitorSession":6,
-   "inputMask":[
-      {
-         "type":10,  //梯口机
-         "mask":"0,0,0,2,2"
-      },
-      {
-         "type":11, //围墙机
-         "mask":"2,3,2,2,2"
-      },
-      {
-         "type":12, //别墅门口机
-         "mask":"0,0,0,0,2"
-      },
-      {
-         "type":13, //中心管理机
-         "mask":"2,3,2,2,2"
-      }
-   ],
    "intercom":{
       "enable":true, //是否使能对讲功能
       "proxy":"127.0.0.1:5060",
@@ -211,10 +192,134 @@
    }
 }
 ~~~
+
+# 房号表
+~~~
+{
+  "version": "101",
+  "buildTime": "2012/12/12 12:12:12",
+  "communityName": "万国城",
+  "fullAddress": "北京北京市昌平区111",
+  "inputMask": [
+    {
+      "type": 10,
+      "mask": "0,0,0,2,2"
+    },
+    {
+      "type": 11,
+      "mask": "2,3,2,2,2"
+    },
+    {
+      "type": 12,
+      "mask": "0,0,0,0,2"
+    },
+    {
+      "type": 13,
+      "mask": "2,3,2,2,2"
+    }
+  ],
+  "devices": [
+    {
+      "alias": "1期3栋1单元1层单元门口机1",
+      "code": "010030100101",
+      "gateway": "192.168.248.1",
+      "ip": "192.168.250.11",
+      "mask": "255.255.248.0",
+      "parentCode": "0100301001",
+      "type": 10
+    },
+    {
+      "alias": "1期3栋1单元1层单元门口机2",
+      "code": "010030100102",
+      "gateway": "192.168.248.1",
+      "ip": "192.168.250.11",
+      "mask": "255.255.248.0",
+      "parentCode": "0100301001",
+      "type": 10
+    },
+    {
+      "alias": "1期3栋1单元1层1室分体机1",
+      "code": "01003010010101",
+      "gateway": "192.168.248.1",
+      "ip": "192.168.250.15",
+      "mask": "255.255.248.0",
+      "parentCode": "010030100101",
+      "type": 14
+    },
+    {
+      "alias": "1期3栋1单元1层1室分体机2",
+      "code": "01003010010102",
+      "gateway": "192.168.248.1",
+      "ip": "192.168.250.15",
+      "mask": "255.255.248.0",
+      "parentCode": "010030100101",
+      "type": 14
+    },
+    {
+      "alias": " 1期1栋2单元1层别墅门口机1",
+      "code": "010010200101",
+      "gateway": "192.168.248.1",
+      "ip": "192.168.250.15",
+      "mask": "255.255.248.0",
+      "parentCode": "0100102001",
+      "type": 12
+    },
+    {
+      "alias": " 1期1栋2单元1层别墅门口机2",
+      "code": "010010200102",
+      "gateway": "192.168.248.1",
+      "ip": "192.168.250.15",
+      "mask": "255.255.248.0",
+      "parentCode": "0100102001",
+      "type": 12
+    },
+    {
+      "alias": "管理中心1",
+      "code": "0001",
+      "gateway": "192.168.248.1",
+      "ip": "192.168.250.15",
+      "mask": "255.255.248.0",
+      "parentCode": "00",
+      "phoneNumber": "18910522302",
+      "type": 13
+    },
+    {
+      "alias": "管理中心2",
+      "code": "0002",
+      "gateway": "192.168.248.1",
+      "ip": "192.168.250.15",
+      "mask": "255.255.248.0",
+      "parentCode": "00",
+      "phoneNumber": "",
+      "type": 13
+    },
+    {
+      "alias": "围墙机3",
+      "code": "0003",
+      "gateway": "192.168.248.1",
+      "ip": "192.168.250.15",
+      "mask": "255.255.248.0",
+      "parentCode": "00",
+      "type": 11
+    },
+    {
+      "alias": "围墙机4",
+      "code": "0004",
+      "gateway": "192.168.248.1",
+      "ip": "192.168.250.15",
+      "mask": "255.255.248.0",
+      "parentCode": "00",
+      "type": 11
+    }
+  ]
+}
+~~~
 # 协议中的数据结构
 ~~~
 下述结构是Go语言的结构，json字段名看 ``中的定义
+package server
 
+//设备登录
 type Login struct {
 	Cmd             string `json:"cmd"`
 	Ack             bool   `json:"ack"`
@@ -225,6 +330,8 @@ type Login struct {
 	FaceEngine      string `json:"faceEngine"`
 	ShadowTimestamp string `json:"shadowTimestamp"`
 }
+
+//服务器登录返回
 type LoginAck struct {
 	Cmd           string `json:"cmd"`
 	Ack           bool   `json:"ack"`
@@ -239,7 +346,7 @@ type LoginAck struct {
 	KaInterval    int    `json:"kaInterval"`
 }
 
-
+//设备发送心跳包
 type KeepAlive struct {
 	Cmd        string `json:"cmd"`
 	Ack        bool   `json:"ack"`
@@ -253,19 +360,21 @@ type KeepAlive struct {
 	} `json:"param"`
 }
 
-
+//服务器回复心跳包
 type KeepAliveAck struct {
-	Cmd string `json:"cmd"`
-	Ack bool   `json:"ack"`
+	Cmd             string `json:"cmd"`
+	Ack             bool   `json:"ack"`
 	ShadowTimestamp string `json:"shadowTimestamp"`
 }
 
+//服务器通知设备同步shadow
 type ShadowSync struct {
 	Cmd             string `json:"cmd"`
 	Ack             bool   `json:"ack"`
 	ShadowTimestamp string `json:"shadowTimestamp"`
 }
 
+//设备同步shadow完成之后向服务器报告
 type ShadowSyncAck struct {
 	Cmd             string `json:"cmd"`
 	Ack             bool   `json:"ack"`
@@ -273,6 +382,7 @@ type ShadowSyncAck struct {
 	ShadowTimestamp string `json:"shadowTimestamp"`
 }
 
+//设备报警
 type DeviceAlert struct {
 	Cmd      string `json:"cmd"`
 	Ack      bool   `json:"ack"`
@@ -284,18 +394,21 @@ type DeviceAlert struct {
 	Photo    string `json:"photo"`
 }
 
+//服务器通知设备取消报警
 type CancelWarning struct {
 	Cmd  string `json:"cmd"`
 	Ack  bool   `json:"ack"`
 	Type int    `json:"type"`
 }
 
+//服务器发送控制命令
 type Control struct {
 	Cmd  string `json:"cmd"`
 	Ack  bool   `json:"ack"`
 	Type string `json:"type"`
 }
 
+//设备发送控制命令回复
 type ControlAck struct {
 	Cmd      string `json:"cmd"`
 	Ack      bool   `json:"ack"`
@@ -303,21 +416,23 @@ type ControlAck struct {
 	Type     string `json:"type"`
 }
 
+//平台推送开门指令
 type OpenDoor struct {
 	Cmd        string `json:"cmd"`
 	Ack        bool   `json:"ack"`
 	Type       string `json:"type"`
 	UserId     string `json:"userId"`
 	UserName   string `json:"userName"`
-	DeviceName string `json:"deviceName"`
+	ParentCode string `json:"parentCode"`
 }
 
+//设备上报开门通知
 type OpenDoorAlert struct {
 	Cmd          string `json:"cmd"`
 	Ack          bool   `json:"ack"`
 	DeviceId     string `json:"deviceId"`
 	UserId       string `json:"userId"`
-	DeviceNumber string `json:"deviceNumber"`
+	ParentCode   string `json:"parentCode"`
 	CallId       string `json:"callId"`
 	AccessTime   int64  `json:"accessTime"`
 	AccessWay    int    `json:"accessWay"`
@@ -327,24 +442,26 @@ type OpenDoorAlert struct {
 	Video        string `json:"video"`
 }
 
+//呼叫推送
 type CallbackPush struct {
 	Cmd          string `json:"cmd"`
 	Ack          bool   `json:"ack"`
 	State        int    `json:"state"`
 	DeviceId     string `json:"deviceId"`
-	DeviceNumber string `json:"deviceNumber"`
+	ParentCode   string `json:"parentCode"`
 	CalleeNumber string `json:"calleeNumber"`
 	CallId       string `json:"callId"`
 	CallTime     int64  `json:"callTime"`
 	Photo        string `json:"photo"`
 }
 
+//呼叫状态
 type CallStatePush struct {
 	Cmd             string `json:"cmd"`
 	Ack             bool   `json:"ack"`
 	DeviceId        string `json:"deviceId"`
+	ParentCode      string `json:"parentCode"`
 	DeviceNumber    string `json:"deviceNumber"`
-	SubDeviceNumber string `json:"subDeviceNumber"`
 	CallId          string `json:"callId"`
 	CallTime        int64  `json:"callTime"`
 	CallPhoneNumber string `json:"callPhoneNumber"`
@@ -353,6 +470,7 @@ type CallStatePush struct {
 	Photo           string `json:"photo"`
 }
 
+//设备通过webservice 请求shadow
 type RequestShadow struct {
 	DeviceNumber string `json:"deviceNumber"`
 	Platform     string `json:"platform"`
@@ -360,4 +478,42 @@ type RequestShadow struct {
 	Vendor       string `json:"vendor"`
 	Token        string `json:"token"`
 }
+
+//设备通过webservice请求用户
+type RequestUser struct {
+	DeviceNumber string   `json:"deviceNumber"`
+	Platform     string   `json:"platform"`
+	Model        string   `json:"model"`
+	Vendor       string   `json:"vendor"`
+	Token        string   `json:"token"`
+	Users        []string `json:"userId"`
+}
+
+//用户信息
+type UserInfo struct {
+	ParentCode      string `json:"parentCode"`
+	UserId          string `json:"userId"`
+	Hash            string `json:"hash"`
+	UserName        string `json:"userName"`
+	UserType        int    `json:"userType"`
+	PhoneNumber     string `json:"phoneNumber"`
+	EnablePhoneCall bool   `json:"enablePhoneCall"`
+	FaceFeature     string `json:"faceFeature"`
+	ImageUrl        string `json:"imageUrl"`
+	ImageHash       string `json:"imageHash"`
+	CardNumber      string `json:"cardNumber"`
+	IdNumber        string `json:"idNumber"`
+	FingerFeature   string `json:"fingerFeature"`
+	FamilyPassword  string `json:"familyPassword"`
+	CoercePassword  string `json:"coercePassword"`
+	StartTime       int64  `json:"startTime"`
+	EndTime         int64  `json:"endTime"`
+}
+
+//服务器返回用户集合
+type RequestUserAck struct {
+	Code    string     `json:"code"`
+	Content []UserInfo `json:"content"`
+}
+
 ~~~
