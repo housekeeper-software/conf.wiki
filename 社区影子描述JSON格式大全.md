@@ -12,7 +12,8 @@
   "content": [
     {
       "scheme": "conf",
-      "model": "",
+      "model": "", //mode=""表示兼容所有平台，否则支持多个，用逗号分隔，如 rv1109,rk3288
+      "name": "conf",
       "version": "",
       "hash": "902be746bcc101d4b30915e60a539261",
       "filename": "server.json",
@@ -21,6 +22,7 @@
     {
       "scheme": "user",
       "model": "",
+      "name": "resident",
       "version": "",
       "hash": "f33001be5c35c3ac724d977b3300b69f",
       "filename": "resident.json",
@@ -29,6 +31,7 @@
     {
       "scheme": "user",
       "model": "",
+      "name": "guest",
       "version": "",
       "hash": "7ba03a982d6a860066eb18828394ba1c",
       "filename": "guest.json",
@@ -37,6 +40,7 @@
     {
       "scheme": "iptable",
       "model": "",
+      "name": "iptable",
       "version": "",
       "hash": "7c1ba1d7f587fa225143c036debc90ce",
       "filename": "iptable.json",
@@ -45,6 +49,7 @@
     {
       "scheme": "app",
       "model": "rv1109",
+      "name": "app",
       "version": "",
       "hash": "d8c3836611bdd89317f35297d86dc1ff",
       "filename": "app.tar.gz",
@@ -53,6 +58,7 @@
     {
       "scheme": "app",
       "model": "rk3288",
+      "name": "app",
       "version": "",
       "hash": "d8c3836611bdd89317f35297d86dc1ff",
       "filename": "app.tar.gz",
