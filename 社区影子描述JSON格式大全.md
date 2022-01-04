@@ -1,6 +1,8 @@
 # 影子描述文件格式  
 ~~~
-格式说明:  
+格式说明:
+ "scheme": "conf",
+ "model": "", //mode=""表示兼容所有平台，否则支持多个，用逗号分隔，如 rv1109,rk3288  
  "name":"conf", //该配置的名称
  "version":"", //该项配置的版本，一般只对app中的某些项有效，比如app的版本
  "hash":"xx", //该项文件的md5
@@ -8,63 +10,72 @@
  "url":"" //该项文件的下载地址，可以全路径/或者相对路径
 
 {
-  "timestamp": "1009",
-  "content": [
-    {
-      "scheme": "conf",
-      "model": "", //mode=""表示兼容所有平台，否则支持多个，用逗号分隔，如 rv1109,rk3288
-      "name": "conf",
-      "version": "",
-      "hash": "902be746bcc101d4b30915e60a539261",
-      "filename": "server.json",
-      "url": "/intercom/download?file=server.json"
-    },
-    {
-      "scheme": "user",
-      "model": "",
-      "name": "resident",
-      "version": "",
-      "hash": "f33001be5c35c3ac724d977b3300b69f",
-      "filename": "resident.json",
-      "url": "/intercom/download?file=resident.json"
-    },
-    {
-      "scheme": "user",
-      "model": "",
-      "name": "guest",
-      "version": "",
-      "hash": "7ba03a982d6a860066eb18828394ba1c",
-      "filename": "guest.json",
-      "url": "/intercom/download?file=guest.json"
-    },
-    {
-      "scheme": "iptable",
-      "model": "",
-      "name": "iptable",
-      "version": "",
-      "hash": "7c1ba1d7f587fa225143c036debc90ce",
-      "filename": "iptable.json",
-      "url": "/intercom/download?file=iptable.json"
-    },
-    {
-      "scheme": "app",
-      "model": "rv1109",
-      "name": "app",
-      "version": "",
-      "hash": "d8c3836611bdd89317f35297d86dc1ff",
-      "filename": "app.tar.gz",
-      "url": "/intercom/download?file=app.tar.gz"
-    },
-    {
-      "scheme": "app",
-      "model": "rk3288",
-      "name": "app",
-      "version": "",
-      "hash": "d8c3836611bdd89317f35297d86dc1ff",
-      "filename": "app.tar.gz",
-      "url": "/intercom/download?file=app.tar.gz"
-    }
-  ]
+	"timestamp": "1011",
+	"content": [
+		{
+			"scheme": "conf",
+			"model": "",
+			"name": "server",
+			"version": "",
+			"hash": "97510cbef8f8da4bcce0cd1ce703b532",
+			"filename": "server.json",
+			"url": "/intercom/download?file=server.json"
+		},
+		{
+			"scheme": "conf",
+			"model": "",
+			"name": "intercom",
+			"version": "",
+			"hash": "4bb04806cb1aba105ae3e670bf775307",
+			"filename": "intercom.json",
+			"url": "/intercom/download?file=intercom.json"
+		},
+		{
+			"scheme": "user",
+			"model": "",
+			"name": "resident",
+			"version": "",
+			"hash": "f33001be5c35c3ac724d977b3300b69f",
+			"filename": "resident.json",
+			"url": "/intercom/download?file=resident.json"
+		},
+		{
+			"scheme": "user",
+			"model": "",
+			"name": "guest",
+			"version": "",
+			"hash": "7ba03a982d6a860066eb18828394ba1c",
+			"filename": "guest.json",
+			"url": "/intercom/download?file=guest.json"
+		},
+		{
+			"scheme": "iptable",
+			"model": "",
+			"name": "iptable",
+			"version": "",
+			"hash": "4250d5c7a7d7b3a790d7906f0c662385",
+			"filename": "iptable.json",
+			"url": "/intercom/download?file=iptable.json"
+		},
+		{
+			"scheme": "app",
+			"model": "rv1109",
+			"name": "app",
+			"version": "",
+			"hash": "d8c3836611bdd89317f35297d86dc1ff",
+			"filename": "app.tar.gz",
+			"url": "/intercom/download?file=app.tar.gz"
+		},
+		{
+			"scheme": "app",
+			"model": "rk3288",
+			"name": "app",
+			"version": "",
+			"hash": "d8c3836611bdd89317f35297d86dc1ff",
+			"filename": "app.tar.gz",
+			"url": "/intercom/download?file=app.tar.gz"
+		}
+	]
 }
 ~~~
 
@@ -150,37 +161,103 @@
 # 设备配置  
 ~~~
 {
-   "destroyAlarm":true, 
-   "illegalOpenAlarm":true,
-   "doorOpenAlarmDelay":30,
-   "doorOpenAlarmDuration":60,
-   "bodyTemperatureThreshold":37.5,
-   "screenOffDelay":120,
-   "videoRecordDuration":10,
-   "videoRecordWithAudio":false,
-   "maxRingTime":60,
-   "maxConnectTime":120,
-   "openDoorDTMF":"*#",
-   "openDoorCmd":"open door",
-   "sharedPassword":"",
-   "callCenterMode":1,
-   "callDeviceMode":1,
-   "maxCallPhone":2,
-   "maxMonitorSession":6,
-   "intercom":{
-      "enable":true, //是否使能对讲功能
-      "proxy":"127.0.0.1:5060",
-      "port":5060,
-      "prefix":""
-   },
-   "voip":{
-      "enable":true, //是否使能电话呼叫功能
-      "proxy":"47.102.133.67:5060",
-      "prefix":"1112"
-   }
+  "destroyAlarm": true,
+  "illegalOpenAlarm": true,
+  "doorOpenAlarmDelay": 30,
+  "doorOpenAlarmDuration": 60,
+  "bodyTemperatureThreshold": 37.5,
+  "screenOffDelay": 120,
+  "videoRecordDuration": 10,
+  "videoRecordWithAudio": false,
+  "sharedPassword": "e10adc3949ba59abbe56e057f20f883e",
 }
 ~~~
 
+# 对讲配置
+~~~
+{
+  "maxMonitorTime": 60,
+  "openDoorDTMF": "*#",
+  "openDoorCmd": "open door",
+  "sessionKey": "session",
+  "maxCallPhone": 2,
+  "maxMonitorSession": 6,
+  "centerPhone": [
+    "189XXXXX302",
+    "136XXXXX280"
+  ],
+  "deviceSequence": [
+    {
+      "router": "p2p",
+      "delay": 0,
+      "maxRingTime": 30,
+      "maxConnectTime": 120
+    },
+    {
+      "router": "telephone",
+      "delay": 30,
+      "maxRingTime": 45,
+      "maxConnectTime": 120
+    }
+  ],
+  "centerSequence": [
+    {
+      "router": "p2p",
+      "delay": 0,
+      "maxRingTime": 30,
+      "maxConnectTime": 120
+    },
+    {
+      "router": "telephone",
+      "delay": 30,
+      "maxRingTime": 45,
+      "maxConnectTime": 120
+    }
+  ],
+  "router": [
+    {
+      "name": "auto",
+      "port": 5080,
+      "type": 0,
+      "proxy": "",
+      "stun": "",
+      "prefix": ""
+    },
+    {
+      "name": "p2p",
+      "port": 5060,
+      "type": 1,
+      "proxy": "",
+      "stun": "",
+      "prefix": ""
+    },
+    {
+      "name": "server",
+      "port": 0,
+      "type": 2,
+      "proxy": "127.0.0.1:5060",
+      "stun": "",
+      "prefix": ""
+    },
+    {
+      "name": "cloud",
+      "port": 0,
+      "type": 3,
+      "proxy": "127.0.0.1:5060",
+      "stun": "",
+      "prefix": ""
+    },
+    {
+      "name": "telephone",
+      "port": 0,
+      "type": 4,
+      "proxy": "47.102.133.67:5060",
+      "stun": "",
+      "prefix": "1112"
+    }
+  ]
+}
+~~~
 # 房号表
 ~~~
 {
@@ -210,9 +287,9 @@
     {
       "alias": "1期3栋1单元1层单元门口机1",
       "code": "010030100101",
-      "gateway": "192.168.248.1",
-      "ip": "192.168.250.11",
-      "mask": "255.255.248.0",
+      "gateway": "192.168.16.1",
+      "ip": "192.168.16.125",
+      "mask": "255.255.255.0",
       "parentCode": "0100301001",
       "type": 10
     },
@@ -228,9 +305,9 @@
     {
       "alias": "1期3栋1单元1层1室分体机1",
       "code": "01003010010101",
-      "gateway": "192.168.248.1",
-      "ip": "192.168.250.15",
-      "mask": "255.255.248.0",
+      "gateway": "192.168.16.1",
+      "ip": "192.168.16.2",
+      "mask": "255.255.255.0",
       "parentCode": "010030100101",
       "type": 14
     },
@@ -268,7 +345,6 @@
       "ip": "192.168.250.15",
       "mask": "255.255.248.0",
       "parentCode": "00",
-      "phoneNumber": "18910522302",
       "type": 13
     },
     {
@@ -278,7 +354,6 @@
       "ip": "192.168.250.15",
       "mask": "255.255.248.0",
       "parentCode": "00",
-      "phoneNumber": "",
       "type": 13
     },
     {
@@ -319,19 +394,24 @@ type Login struct {
 	ShadowTimestamp string `json:"shadowTimestamp"`
 }
 
+type Account struct {
+	Router   string `json:"router"`
+	UserId   string `json:"userId"`
+	Password string `json:"password"`
+}
+
 //服务器登录返回
 type LoginAck struct {
-	Cmd           string `json:"cmd"`
-	Ack           bool   `json:"ack"`
-	Code          string `json:"code"`
-	Token         string `json:"token"`
-	DeviceNumber  string `json:"deviceNumber"`
-	CommunityId   string `json:"communityId"`
-	WebServiceUrl string `json:"webServiceUrl"`
-	VoipUserId    string `json:"voipUserId"`
-	VoipPassword  string `json:"voipPassword"`
-	ServerTime    int64  `json:"serverTime"`
-	KaInterval    int    `json:"kaInterval"`
+	Cmd           string    `json:"cmd"`
+	Ack           bool      `json:"ack"`
+	Code          string    `json:"code"`
+	Token         string    `json:"token"`
+	DeviceNumber  string    `json:"deviceNumber"`
+	CommunityId   string    `json:"communityId"`
+	WebServiceUrl string    `json:"webServiceUrl"`
+	ServerTime    int64     `json:"serverTime"`
+	KaInterval    int       `json:"kaInterval"`
+	Account       []Account `json:"account"`
 }
 
 //设备发送心跳包
