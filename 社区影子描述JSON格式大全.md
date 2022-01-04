@@ -410,7 +410,7 @@ type LoginAck struct {
 	CommunityId   string    `json:"communityId"`
 	WebServiceUrl string    `json:"webServiceUrl"`
 	ServerTime    int64     `json:"serverTime"`
-	KaInterval    int       `json:"kaInterval"`
+	KaInterval    int       `json:"kaInterval"`  //毫秒单位
 	Account       []Account `json:"account"`
 }
 
